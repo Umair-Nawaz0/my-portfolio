@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Award, FileText, GraduationCap, Mail, Phone, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, FileText, GraduationCap, Mail, Phone, Sparkles } from "lucide-react";
 import { profile } from "@/data/profile";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 

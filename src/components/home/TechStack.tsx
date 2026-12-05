@@ -1,4 +1,4 @@
-import { ArrowUpRight, Cpu, Sparkles } from "lucide-react";
+import { ArrowUpRight, Cpu } from "lucide-react";
 import { skillGroups } from "@/data/skills";
 
 const groupColors: Record<string, { borderTop: string; badge: string; text: string }> = {

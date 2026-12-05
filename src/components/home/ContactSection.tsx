@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText, Mail, MapPin, Phone, Send, Sparkles } from "lucide-react";
+import { ArrowUpRight, FileText, Mail, MapPin, Phone, Send } from "lucide-react";
 import { profile } from "@/data/profile";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 
