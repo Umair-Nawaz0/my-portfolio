@@ -2,30 +2,60 @@ import { NextResponse } from "next/server";
 
 export const revalidate = 300; // Cache for 5 minutes
 
+const UPSTREAM_TIMEOUT_MS = 5000;
+
+type ChessStatsResponse = {
+  chess_rapid?: {
+    last?: { rating?: number };
+    best?: { rating?: number };
+  };
+};
+
+type PuzzleStatsResponse = {
+  statsInfo?: {
+    stats?: {
+      passed_count?: number;
+      attempt_count?: number;
+      rating?: number;
+      highest_rating?: number;
+    };
+  };
+  rank?: number;
+  percentile?: number;
+  playersCount?: number;
+};
+
+// Fetch JSON from an upstream API. Returns null on timeout, network error,
+// non-2xx status or invalid JSON, so one failing source never discards the other.
+async function fetchJson<T>(url: string, headers: HeadersInit): Promise<T | null> {
+  try {
+    const res = await fetch(url, {
+      headers,
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+    return res.ok ? ((await res.json()) as T) : null;
+  } catch (error) {
+    console.error(`Chess.com request failed (${url}):`, error);
+    return null;
+  }
+}
+
 export async function GET() {
   try {
     const headers = {
       "User-Agent": "portfolio-site (sardarumairnawazkhan@gmail.com)",
     };
 
-    // 1. Fetch public profile stats (rapid, blitz, bullet, etc.)
-    const statsRes = await fetch("https://api.chess.com/pub/player/umair-nawaz/stats", {
-      headers,
-      next: { revalidate: 300 },
-    });
-    const statsData = statsRes.ok ? await statsRes.json() : null;
-
-    // 2. Fetch puzzle rank & solved count from Chess.com callback API
-    const puzzleRes = await fetch(
-      "https://www.chess.com/callback/stats/tactics2/new/puzzles/umair-nawaz",
-      {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        },
-        next: { revalidate: 300 },
-      }
-    );
-    const puzzleData = puzzleRes.ok ? await puzzleRes.json() : null;
+    // 1. Public profile stats (rapid, blitz, bullet, etc.)
+    // 2. Puzzle rank & solved count from Chess.com callback API
+    const [statsData, puzzleData] = await Promise.all([
+      fetchJson<ChessStatsResponse>("https://api.chess.com/pub/player/umair-nawaz/stats", headers),
+      fetchJson<PuzzleStatsResponse>(
+        "https://www.chess.com/callback/stats/tactics2/new/puzzles/umair-nawaz",
+        { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" }
+      ),
+    ]);
 
     const rapidRating =
       statsData?.chess_rapid?.last?.rating ?? 1363;
