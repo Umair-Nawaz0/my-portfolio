@@ -36,6 +36,29 @@ Clean, high-performance personal engineering portfolio built with Next.js App Ro
 
 ---
 
+## 💻 Local Development
+
+Requires Node.js 20+ and npm.
+
+```bash
+npm ci          # install dependencies from package-lock.json
+npm run dev     # start the dev server at http://localhost:3000
+npm run lint    # run ESLint
+npm run build   # production build (also type-checks)
+npm run start   # serve the production build
+```
+
+No environment variables are required. The `/api/chess` route fetches public Chess.com stats (revalidated every 5 minutes) and falls back to built-in values if Chess.com is unreachable.
+
+Project layout:
+
+- `src/app` — App Router pages, root layout/metadata, and the `/api/chess` route
+- `src/components` — page sections (`home/`), layout (`layout/`) and UI primitives (`ui/`)
+- `src/data` — profile, projects, skills, education and navigation content
+- `public` — static assets, including the resume PDF
+
+---
+
 ## 📬 Contact & Profiles
 
 - **Email**: [sardarumairnawazkhan@gmail.com](mailto:sardarumairnawazkhan@gmail.com)
