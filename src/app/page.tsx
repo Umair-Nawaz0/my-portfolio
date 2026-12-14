@@ -21,8 +21,7 @@ const projects = [
     tech: ["Next.js", "Supabase", "Gemini", "LangGraph"],
     href: "https://github.com/ArifAli8866/opportunity-hub",
     icon: Compass,
-    gradient: "from-emerald-500/25 via-teal-500/10 to-transparent",
-    iconColor: "text-emerald-300",
+    
   },
   {
     name: "Axeom StudioOS",
@@ -31,8 +30,7 @@ const projects = [
     tech: ["FastAPI", "Next.js", "Gemini", "PostgreSQL"],
     href: "https://github.com/Umair-Nawaz0/axeom-studioos",
     icon: Bot,
-    gradient: "from-violet-500/25 via-indigo-500/10 to-transparent",
-    iconColor: "text-violet-300",
+    
   },
   {
     name: "Nextora",
@@ -41,8 +39,7 @@ const projects = [
     tech: ["FastAPI", "React", "PostgreSQL", "n8n", "Docker"],
     href: "https://github.com/Umair-Nawaz0/appointment-assistant",
     icon: CalendarCheck,
-    gradient: "from-sky-500/25 via-cyan-500/10 to-transparent",
-    iconColor: "text-sky-300",
+    
   },
   {
     name: "NetGuard NIDPS",
@@ -51,8 +48,7 @@ const projects = [
     tech: ["Python", "Pytest", "PostgreSQL", "CI"],
     href: "https://github.com/arslantariq364/netguard-nidps",
     icon: ShieldCheck,
-    gradient: "from-amber-500/25 via-orange-500/10 to-transparent",
-    iconColor: "text-amber-300",
+    
   },
 ];
 
@@ -121,7 +117,7 @@ export default function Home() {
       {/* ambient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -top-40 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl" />
-        <div className="absolute right-[-10rem] top-1/3 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl" />
+        <div className="absolute right-[-10rem] top-1/3 h-80 w-80 rounded-full bg-emerald-400/5 blur-3xl" />
       </div>
 
       {/* nav */}
@@ -134,10 +130,10 @@ export default function Home() {
             Umair<span className="text-emerald-400">.</span>
           </a>
           <div className="hidden items-center gap-8 text-sm font-medium text-slate-200 sm:flex">
-            <a href="#work" className="transition hover:text-white">Work</a>
-            <a href="#ml" className="transition hover:text-white">ML</a>
-            <a href="#certificates" className="transition hover:text-white">Certificates</a>
-            <a href="#skills" className="transition hover:text-white">Skills</a>
+            <a href="#work" className="transition hover:text-emerald-300">Work</a>
+            <a href="#ml" className="transition hover:text-emerald-300">ML</a>
+            <a href="#certificates" className="transition hover:text-emerald-300">Certificates</a>
+            <a href="#skills" className="transition hover:text-emerald-300">Skills</a>
           </div>
           <a
             href="mailto:sardarumairnawazkhan@gmail.com"
@@ -152,7 +148,7 @@ export default function Home() {
         {/* hero */}
         <section className="fade-up grid items-center gap-10 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1fr_auto]">
           <div>
-            <p className="inline-flex items-center gap-2.5 rounded-full border-2 border-emerald-100 bg-emerald-300 px-4 py-1.5 text-sm font-extrabold tracking-wide text-slate-950 shadow-lg shadow-emerald-400/30">
+            <p className="inline-flex items-center gap-2.5 rounded-full border-2 border-emerald-200 bg-emerald-300 px-4 py-1.5 text-sm font-extrabold tracking-wide text-slate-950 shadow-lg shadow-emerald-400/30">
               <span
                 aria-hidden
                 className="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-950 ring-2 ring-slate-950/25 motion-safe:animate-pulse"
@@ -178,19 +174,19 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-slate-200"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-300 px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-emerald-200"
               >
                 View my work <ArrowRight aria-hidden className="h-4 w-4" />
               </a>
               <a
                 href="https://github.com/Umair-Nawaz0"
-                className="rounded-full border border-slate-400 bg-slate-800 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-slate-700 hover:text-white"
+                className="rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:border-emerald-400/40 hover:bg-white/10"
               >
                 GitHub
               </a>
               <a
                 href="https://www.linkedin.com/in/sardar-umair-nawaz-khan/"
-                className="rounded-full border border-slate-400 bg-slate-800 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-slate-700 hover:text-white"
+                className="rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:border-emerald-400/40 hover:bg-white/10"
               >
                 LinkedIn
               </a>
@@ -198,14 +194,14 @@ export default function Home() {
                 href="https://www.chess.com/member/umair-nawaz"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-slate-800 px-6 py-3 text-sm font-bold text-amber-200 shadow-sm transition hover:bg-slate-700 hover:text-amber-100"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:border-emerald-400/40 hover:bg-white/10"
               >
-                <Crown aria-hidden className="h-4 w-4" /> Chess.com
+                <Crown aria-hidden className="h-4 w-4 text-emerald-300" /> Chess.com
               </a>
             </div>
           </div>
           <div className="relative mx-auto hidden lg:block">
-            <div aria-hidden className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-emerald-400/30 to-indigo-500/20 blur-xl" />
+            <div aria-hidden className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-emerald-400/25 to-emerald-400/5 blur-xl" />
             <Image
               src="/images/profile/profile.webp"
               alt="Portrait of Sardar Umair Nawaz Khan"
@@ -221,7 +217,7 @@ export default function Home() {
         <section aria-label="Highlights" className="grid grid-cols-2 gap-3 pb-20 sm:grid-cols-4">
           {stats.map(([value, label]) => (
             <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-4 text-center">
-              <p className="text-2xl font-extrabold text-white">{value}</p>
+              <p className="text-2xl font-extrabold text-emerald-300">{value}</p>
               <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-200">{label}</p>
             </div>
           ))}
@@ -235,10 +231,10 @@ export default function Home() {
               <a
                 key={p.name}
                 href={p.href}
-                className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] transition duration-300 hover:-translate-y-1 hover:border-white/15 hover:bg-white/[0.08]"
+                className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] transition duration-300 hover:-translate-y-1 hover:border-emerald-400/40 hover:bg-white/[0.08]"
               >
-                <div className={`flex h-28 items-end justify-between bg-gradient-to-br ${p.gradient} p-5`}>
-                  <p.icon aria-hidden className={`h-9 w-9 ${p.iconColor}`} />
+                <div className="flex h-28 items-end justify-between bg-gradient-to-br from-emerald-400/20 via-emerald-400/5 to-transparent p-5">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/25 bg-emerald-400/10"><p.icon aria-hidden className="h-6 w-6 text-emerald-300" /></span>
                   <ArrowUpRight
                     aria-hidden
                     className="h-5 w-5 text-slate-300 transition group-hover:text-white"
@@ -247,14 +243,14 @@ export default function Home() {
                 <div className="p-5">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="text-lg font-bold text-white">{p.name}</h3>
-                    <span className="shrink-0 rounded-full bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-100">
+                    <span className="shrink-0 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-bold text-emerald-200">
                       {p.role}
                     </span>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-slate-200">{p.desc}</p>
                   <ul aria-label="Tech stack" className="mt-4 flex flex-wrap gap-1.5">
                     {p.tech.map((t) => (
-                      <li key={t} className="rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-100">
+                      <li key={t} className="rounded-md border border-white/10 bg-white/[0.06] px-2 py-1 text-[11px] font-semibold text-slate-200">
                         {t}
                       </li>
                     ))}
@@ -280,7 +276,7 @@ export default function Home() {
                     <span className="text-sm font-semibold text-white">{name}</span>
                     <ArrowUpRight aria-hidden className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:text-emerald-300" />
                   </span>
-                  <span className="text-xs font-bold text-emerald-200">{metric}</span>
+                  <span className="text-xs font-bold text-emerald-300">{metric}</span>
                 </a>
               </li>
             ))}
@@ -296,8 +292,8 @@ export default function Home() {
                 key={cert.name}
                 className="flex flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/15">
-                  <Award aria-hidden className="h-5 w-5 text-amber-200" />
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-400/10">
+                  <Award aria-hidden className="h-5 w-5 text-emerald-300" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-bold text-white">{cert.name}</span>
@@ -307,7 +303,7 @@ export default function Home() {
                   href={cert.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-amber-300 px-4 py-2 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-amber-200 hover:text-slate-950"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-300 px-4 py-2 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-emerald-200"
                 >
                   <FileText aria-hidden className="h-3.5 w-3.5" /> View certificate
                 </a>
@@ -335,7 +331,7 @@ export default function Home() {
 
         {/* contact */}
         <section aria-labelledby="contact" className="pb-20">
-          <div className="rounded-[2rem] border border-emerald-400/20 bg-gradient-to-br from-emerald-400/10 via-white/[0.03] to-indigo-500/10 px-6 py-12 text-center sm:px-12">
+          <div className="rounded-[2rem] border border-emerald-400/20 bg-gradient-to-br from-emerald-400/10 via-white/[0.03] to-transparent px-6 py-12 text-center sm:px-12">
             <h2 id="contact" className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
               Let&apos;s build something with AI
             </h2>
@@ -351,13 +347,13 @@ export default function Home() {
               </a>
               <a
                 href="https://www.linkedin.com/in/sardar-umair-nawaz-khan/"
-                className="rounded-full border border-slate-400 bg-slate-800 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-slate-700 hover:text-white"
+                className="rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:border-emerald-400/40 hover:bg-white/10"
               >
                 LinkedIn
               </a>
               <a
                 href="https://github.com/Umair-Nawaz0"
-                className="rounded-full border border-slate-400 bg-slate-800 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-slate-700 hover:text-white"
+                className="rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:border-emerald-400/40 hover:bg-white/10"
               >
                 GitHub
               </a>
@@ -365,9 +361,9 @@ export default function Home() {
                 href="https://www.chess.com/member/umair-nawaz"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-slate-800 px-6 py-3 text-sm font-bold text-amber-200 shadow-sm transition hover:bg-slate-700 hover:text-amber-100"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:border-emerald-400/40 hover:bg-white/10"
               >
-                <Crown aria-hidden className="h-4 w-4" /> Chess.com · @umair-nawaz
+                <Crown aria-hidden className="h-4 w-4 text-emerald-300" /> Chess.com · @umair-nawaz
               </a>
             </div>
           </div>
@@ -383,7 +379,7 @@ export default function Home() {
               href="https://www.chess.com/member/umair-nawaz"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-amber-200 underline decoration-amber-300/60 underline-offset-2 transition hover:text-amber-100"
+              className="font-semibold text-emerald-300 underline decoration-emerald-400/50 underline-offset-2 transition hover:text-emerald-200"
             >
               Chess.com @umair-nawaz
             </a>
