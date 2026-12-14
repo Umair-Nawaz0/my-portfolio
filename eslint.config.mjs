@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Generated base64 certificate PDF data (not hand-written code).
     "src/data/certificates-pdf.ts",
+    "src/data/resume-pdf.ts",
   ]),
 ]);
 

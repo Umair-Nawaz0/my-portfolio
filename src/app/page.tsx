@@ -8,6 +8,7 @@ import {
   CalendarCheck,
   Compass,
   Crown,
+  Download,
   FileText,
   Mail,
   MapPin,
@@ -245,6 +246,14 @@ export default function Home() {
                 className="rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:border-emerald-400/40 hover:bg-white/10"
               >
                 LinkedIn
+              </a>
+              <a
+                href="/Sardar_Umair_Nawaz_Khan_CV.pdf"
+                download
+                className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-6 py-3 text-sm font-extrabold text-emerald-200 shadow-sm transition hover:bg-emerald-400/20"
+              >
+                <Download aria-hidden className="h-4 w-4" />
+                Download CV
               </a>
             </div>
           </div>
