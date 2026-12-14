@@ -1,89 +1,340 @@
+import Image from "next/image";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  Bot,
+  CalendarCheck,
+  Compass,
+  Mail,
+  MapPin,
+  ShieldCheck,
+} from "lucide-react";
+
 const projects = [
-  { name: "Wayfind", role: "Contributor", desc: "Live student-opportunity platform with AI matching, CV analysis and a streaming assistant.", tech: ["Next.js", "Supabase", "Gemini", "LangGraph"], href: "https://github.com/ArifAli8866/opportunity-hub" },
-  { name: "Axeom StudioOS", role: "Solo build", desc: "AI studio operating system with tested FastAPI backend and Next.js frontend.", tech: ["FastAPI", "Next.js", "Gemini", "PostgreSQL"], href: "https://github.com/Umair-Nawaz0/axeom-studioos" },
-  { name: "Nextora / Appointment Assistant", role: "Solo build", desc: "AI appointment platform: booking chat, conflict-free slots, reminders and workflow automation.", tech: ["FastAPI", "React", "PostgreSQL", "n8n", "Docker"], href: "https://github.com/Umair-Nawaz0/appointment-assistant" },
-  { name: "NetGuard NIDPS", role: "Testing contributor", desc: "Network intrusion detection lab project. I own testing: 292 tests passing in CI.", tech: ["Python", "Pytest", "PostgreSQL", "CI"], href: "https://github.com/arslantariq364/netguard-nidps" },
+  {
+    name: "Wayfind",
+    role: "Contributor · Live",
+    desc: "AI student-opportunity platform — matching, CV analysis, streaming assistant.",
+    tech: ["Next.js", "Supabase", "Gemini", "LangGraph"],
+    href: "https://github.com/ArifAli8866/opportunity-hub",
+    icon: Compass,
+    gradient: "from-emerald-500/25 via-teal-500/10 to-transparent",
+    iconColor: "text-emerald-300",
+  },
+  {
+    name: "Axeom StudioOS",
+    role: "Solo build",
+    desc: "AI studio operating system with a tested FastAPI backend.",
+    tech: ["FastAPI", "Next.js", "Gemini", "PostgreSQL"],
+    href: "https://github.com/Umair-Nawaz0/axeom-studioos",
+    icon: Bot,
+    gradient: "from-violet-500/25 via-indigo-500/10 to-transparent",
+    iconColor: "text-violet-300",
+  },
+  {
+    name: "Nextora",
+    role: "Solo build",
+    desc: "AI appointment platform — booking chat, smart slots, reminders.",
+    tech: ["FastAPI", "React", "PostgreSQL", "n8n", "Docker"],
+    href: "https://github.com/Umair-Nawaz0/appointment-assistant",
+    icon: CalendarCheck,
+    gradient: "from-sky-500/25 via-cyan-500/10 to-transparent",
+    iconColor: "text-sky-300",
+  },
+  {
+    name: "NetGuard NIDPS",
+    role: "Testing contributor",
+    desc: "Network intrusion detection. I own testing — 292 tests in CI.",
+    tech: ["Python", "Pytest", "PostgreSQL", "CI"],
+    href: "https://github.com/arslantariq364/netguard-nidps",
+    icon: ShieldCheck,
+    gradient: "from-amber-500/25 via-orange-500/10 to-transparent",
+    iconColor: "text-amber-300",
+  },
 ];
+
 const mlProjects = [
-  ["Loan Default Risk", "Decision tree · recall 0.750", "https://github.com/Umair-Nawaz0/decision-tree-loan-default-risk-prediction"],
-  ["Credit Card Fraud", "SVM · F1 0.751", "https://github.com/Umair-Nawaz0/svm-credit-card-fraud-detection"],
-  ["Titanic Survival", "Logistic regression · AUC 0.883", "https://github.com/Umair-Nawaz0/logistic-regression-titanic-survival-prediction"],
-  ["Heart Disease", "Decision tree · accuracy 0.787", "https://github.com/Umair-Nawaz0/decision-tree-heart-disease-prediction"],
-  ["Diabetes Prediction", "KNN · accuracy 0.753", "https://github.com/Umair-Nawaz0/knn-diabetes-prediction"],
-  ["Customer Segmentation", "KMeans · silhouette 0.555", "https://github.com/Umair-Nawaz0/kmeans-customer-segmentation"],
-  ["Hierarchical Clustering", "Customer segments · Online Retail", "https://github.com/Umair-Nawaz0/hierarchical-clustering-customer-segmentation"],
+  ["Loan Default Risk", "Recall 0.750", "https://github.com/Umair-Nawaz0/decision-tree-loan-default-risk-prediction"],
+  ["Credit Card Fraud", "F1 0.751", "https://github.com/Umair-Nawaz0/svm-credit-card-fraud-detection"],
+  ["Titanic Survival", "AUC 0.883", "https://github.com/Umair-Nawaz0/logistic-regression-titanic-survival-prediction"],
+  ["Heart Disease", "Accuracy 0.787", "https://github.com/Umair-Nawaz0/decision-tree-heart-disease-prediction"],
+  ["Diabetes Prediction", "Accuracy 0.753", "https://github.com/Umair-Nawaz0/knn-diabetes-prediction"],
+  ["Customer Segmentation", "Silhouette 0.555", "https://github.com/Umair-Nawaz0/kmeans-customer-segmentation"],
+  ["Hierarchical Clustering", "Online Retail", "https://github.com/Umair-Nawaz0/hierarchical-clustering-customer-segmentation"],
   ["Salary Prediction", "Linear regression", "https://github.com/Umair-Nawaz0/linear-regression-employee-salary-prediction"],
 ] as const;
+
 const certificates = [
-  ["Full-Stack Web Development Bootcamp", "Udemy · Angela Yu · 2026"],
+  ["Full-Stack Web Development", "Udemy · Angela Yu · 2026"],
   ["The Git & GitHub Bootcamp", "Udemy · Colt Steele · 2026"],
-  ["Code Rush Competition", "ACM & IEEE, FAST-NUCES · Fall 2026"],
-  ["FAST Problem Solving Challenge", "ACM, FAST-NUCES · Fall 2026"],
+  ["Code Rush Competition", "ACM & IEEE · FAST-NUCES · 2026"],
+  ["FAST Problem Solving Challenge", "ACM · FAST-NUCES · 2026"],
 ] as const;
+
 const skills: [string, string[]][] = [
   ["AI", ["LangGraph", "RAG", "AI Agents", "Gemini", "Prompt Engineering"]],
   ["Backend", ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker"]],
   ["Frontend", ["Next.js", "React", "TypeScript", "Tailwind CSS"]],
   ["ML & Tools", ["Scikit-learn", "Pandas", "NumPy", "Git", "n8n", "Supabase"]],
 ];
+
+const stats = [
+  ["4", "Featured projects"],
+  ["8", "ML projects"],
+  ["292", "Tests passing"],
+  ["4", "Certificates"],
+] as const;
+
+function SectionHeading({ id, children }: { id: string; children: string }) {
+  return (
+    <div className="flex items-center gap-4">
+      <h2 id={id} className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        {children}
+      </h2>
+      <span aria-hidden className="h-px flex-1 bg-slate-800" />
+    </div>
+  );
+}
+
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16 sm:py-24">
-      <header>
-        <p className="text-sm font-medium text-neutral-500">FAST-NUCES · CS 2024–2028 · Pakistan · Remote</p>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Sardar Umair Nawaz Khan</h1>
-        <p className="mt-3 text-xl text-neutral-700">AI/ML Engineer — Generative AI, RAG &amp; Agentic AI</p>
-        <p className="mt-4 max-w-xl leading-relaxed text-neutral-600">I build AI chatbots, booking automation and LLM products with LangGraph, FastAPI and Next.js.</p>
-        <nav aria-label="Primary" className="mt-7 flex flex-wrap gap-3">
-          <a href="https://github.com/Umair-Nawaz0" className="rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700">GitHub</a>
-          <a href="https://www.linkedin.com/in/sardar-umair-nawaz-khan/" className="rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-medium text-neutral-800 transition hover:border-neutral-900">LinkedIn</a>
-          <a href="mailto:sardarumairnawazkhan@gmail.com" className="rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-medium text-neutral-800 transition hover:border-neutral-900">Email</a>
+    <div className="relative min-h-screen overflow-x-clip">
+      {/* ambient background */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-40 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl" />
+        <div className="absolute right-[-10rem] top-1/3 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl" />
+      </div>
+
+      {/* nav */}
+      <header className="sticky top-0 z-50 border-b border-white/5 bg-[#0a0f1e]/80 backdrop-blur-md">
+        <nav
+          aria-label="Primary"
+          className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8"
+        >
+          <a href="#top" className="text-lg font-bold tracking-tight text-white">
+            Umair<span className="text-emerald-400">.</span>
+          </a>
+          <div className="hidden items-center gap-8 text-sm font-medium text-slate-400 sm:flex">
+            <a href="#work" className="transition hover:text-white">Work</a>
+            <a href="#ml" className="transition hover:text-white">ML</a>
+            <a href="#certificates" className="transition hover:text-white">Certificates</a>
+            <a href="#skills" className="transition hover:text-white">Skills</a>
+          </div>
+          <a
+            href="mailto:sardarumairnawazkhan@gmail.com"
+            className="rounded-full bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300"
+          >
+            Hire me
+          </a>
         </nav>
       </header>
-      <section aria-labelledby="projects" className="mt-20">
-        <h2 id="projects" className="text-sm font-semibold uppercase tracking-widest text-neutral-500">Projects</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {projects.map((p) => (
-            <a key={p.name} href={p.href} className="rounded-2xl border border-neutral-200 p-5 transition hover:border-neutral-900">
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 className="font-semibold text-neutral-900">{p.name}</h3>
-                <span className="shrink-0 text-xs text-neutral-500">{p.role}</span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-600">{p.desc}</p>
-              <p className="mt-4 text-xs font-medium text-neutral-500">{p.tech.join(" · ")}</p>
-            </a>
-          ))}
-        </div>
-        <h3 className="mt-10 text-sm font-semibold text-neutral-900">Machine learning projects</h3>
-        <p className="mt-1 text-sm text-neutral-500">Leakage-fixed, honest metrics.</p>
-        <ul className="mt-4 divide-y divide-neutral-100">
-          {mlProjects.map(([name, detail, href]) => (
-            <li key={name}><a href={href} className="flex flex-wrap items-baseline justify-between gap-x-4 py-2.5 text-sm transition hover:text-neutral-500"><span className="font-medium text-neutral-900">{name}</span><span className="text-neutral-500">{detail}</span></a></li>
-          ))}
-        </ul>
-      </section>
-      <section aria-labelledby="certificates" className="mt-20">
-        <h2 id="certificates" className="text-sm font-semibold uppercase tracking-widest text-neutral-500">Certificates</h2>
-        <ul className="mt-6 divide-y divide-neutral-100">
-          {certificates.map(([name, detail]) => (
-            <li key={name} className="flex flex-wrap items-baseline justify-between gap-x-4 py-3 text-sm"><span className="font-medium text-neutral-900">{name}</span><span className="text-neutral-500">{detail}</span></li>
-          ))}
-        </ul>
-      </section>
-      <section aria-labelledby="skills" className="mt-20">
-        <h2 id="skills" className="text-sm font-semibold uppercase tracking-widest text-neutral-500">Skills</h2>
-        <dl className="mt-6 space-y-4">
-          {skills.map(([group, items]) => (
-            <div key={group} className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-              <dt className="w-24 shrink-0 text-sm font-semibold text-neutral-900">{group}</dt>
-              <dd className="flex flex-wrap gap-2">{items.map((s) => (<span key={s} className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700">{s}</span>))}</dd>
+
+      <main id="top" className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
+        {/* hero */}
+        <section className="fade-up grid items-center gap-10 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1fr_auto]">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-400" />
+              Open to remote AI work
+            </p>
+            <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">
+              Sardar Umair
+              <br />
+              Nawaz Khan
+            </h1>
+            <p className="mt-4 text-xl font-semibold text-slate-200 sm:text-2xl">
+              AI/ML Engineer — <span className="text-emerald-300">Generative AI, RAG &amp; Agentic AI</span>
+            </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-400">
+              I build AI chatbots, booking automation and LLM products with
+              LangGraph, FastAPI and Next.js.
+            </p>
+            <p className="mt-4 flex items-center gap-1.5 text-sm text-slate-500">
+              <MapPin aria-hidden className="h-4 w-4" />
+              Pakistan · FAST-NUCES CS 2024–2028 · Remote worldwide
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#work"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
+              >
+                View my work <ArrowRight aria-hidden className="h-4 w-4" />
+              </a>
+              <a
+                href="https://github.com/Umair-Nawaz0"
+                className="rounded-full border border-slate-700 px-6 py-3 text-sm font-semibold text-white transition hover:border-slate-400"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/sardar-umair-nawaz-khan/"
+                className="rounded-full border border-slate-700 px-6 py-3 text-sm font-semibold text-white transition hover:border-slate-400"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+          <div className="relative mx-auto hidden lg:block">
+            <div aria-hidden className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-emerald-400/30 to-indigo-500/20 blur-xl" />
+            <Image
+              src="/images/profile/profile.webp"
+              alt="Portrait of Sardar Umair Nawaz Khan"
+              width={280}
+              height={280}
+              priority
+              className="relative h-64 w-64 rounded-[2rem] border border-white/10 object-cover"
+            />
+          </div>
+        </section>
+
+        {/* stats */}
+        <section aria-label="Highlights" className="grid grid-cols-2 gap-3 pb-20 sm:grid-cols-4">
+          {stats.map(([value, label]) => (
+            <div key={label} className="rounded-2xl border border-white/5 bg-white/[0.03] px-5 py-4 text-center">
+              <p className="text-2xl font-extrabold text-white">{value}</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-500">{label}</p>
             </div>
           ))}
-        </dl>
-      </section>
-      <footer className="mt-20 border-t border-neutral-200 pt-8 text-sm text-neutral-500">
-        <p>Open to remote AI internships and freelance automation work. <a href="mailto:sardarumairnawazkhan@gmail.com" className="font-medium text-neutral-900 underline underline-offset-4">sardarumairnawazkhan@gmail.com</a></p>
+        </section>
+
+        {/* projects */}
+        <section aria-labelledby="work" className="scroll-mt-24 pb-20">
+          <SectionHeading id="work">Featured work</SectionHeading>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {projects.map((p) => (
+              <a
+                key={p.name}
+                href={p.href}
+                className="group overflow-hidden rounded-3xl border border-white/5 bg-white/[0.03] transition duration-300 hover:-translate-y-1 hover:border-white/15 hover:bg-white/[0.05]"
+              >
+                <div className={`flex h-28 items-end justify-between bg-gradient-to-br ${p.gradient} p-5`}>
+                  <p.icon aria-hidden className={`h-9 w-9 ${p.iconColor}`} />
+                  <ArrowUpRight
+                    aria-hidden
+                    className="h-5 w-5 text-slate-500 transition group-hover:text-white"
+                  />
+                </div>
+                <div className="p-5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="text-lg font-bold text-white">{p.name}</h3>
+                    <span className="shrink-0 rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-400">
+                      {p.role}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.desc}</p>
+                  <ul aria-label="Tech stack" className="mt-4 flex flex-wrap gap-1.5">
+                    {p.tech.map((t) => (
+                      <li key={t} className="rounded-md bg-slate-800/80 px-2 py-1 text-[11px] font-medium text-slate-300">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* ml */}
+        <section aria-labelledby="ml" className="scroll-mt-24 pb-20">
+          <SectionHeading id="ml">Machine learning</SectionHeading>
+          <p className="mt-3 text-sm text-slate-500">Leakage-fixed. Honest metrics.</p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {mlProjects.map(([name, metric, href]) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  className="group flex h-full flex-col justify-between gap-3 rounded-2xl border border-white/5 bg-white/[0.03] p-4 transition hover:border-emerald-400/40"
+                >
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="text-sm font-semibold text-white">{name}</span>
+                    <ArrowUpRight aria-hidden className="h-4 w-4 shrink-0 text-slate-600 transition group-hover:text-emerald-300" />
+                  </span>
+                  <span className="text-xs font-medium text-emerald-300">{metric}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* certificates */}
+        <section aria-labelledby="certificates" className="scroll-mt-24 pb-20">
+          <SectionHeading id="certificates">Certificates</SectionHeading>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {certificates.map(([name, detail]) => (
+              <li
+                key={name}
+                className="flex items-center gap-4 rounded-2xl border border-white/5 bg-white/[0.03] p-5"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/10">
+                  <Award aria-hidden className="h-5 w-5 text-amber-300" />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-white">{name}</span>
+                  <span className="mt-0.5 block text-xs text-slate-500">{detail}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* skills */}
+        <section aria-labelledby="skills" className="scroll-mt-24 pb-20">
+          <SectionHeading id="skills">Skills</SectionHeading>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {skills.map(([group, items]) => (
+              <div key={group} className="rounded-2xl border border-white/5 bg-white/[0.03] p-5">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-emerald-300">{group}</h3>
+                <ul className="mt-4 space-y-2">
+                  {items.map((s) => (
+                    <li key={s} className="text-sm font-medium text-slate-300">{s}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* contact */}
+        <section aria-labelledby="contact" className="pb-20">
+          <div className="rounded-[2rem] border border-emerald-400/20 bg-gradient-to-br from-emerald-400/10 via-white/[0.03] to-indigo-500/10 px-6 py-12 text-center sm:px-12">
+            <h2 id="contact" className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Let&apos;s build something with AI
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-400">
+              Open to remote AI internships and freelance automation work.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <a
+                href="mailto:sardarumairnawazkhan@gmail.com"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300"
+              >
+                <Mail aria-hidden className="h-4 w-4" /> Email me
+              </a>
+              <a
+                href="https://www.linkedin.com/in/sardar-umair-nawaz-khan/"
+                className="rounded-full border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition hover:border-slate-300"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/Umair-Nawaz0"
+                className="rounded-full border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition hover:border-slate-300"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="relative border-t border-white/5">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-xs text-slate-500 sm:px-8">
+          <p>© 2026 Sardar Umair Nawaz Khan</p>
+          <p>LangGraph · FastAPI · Next.js</p>
+        </div>
       </footer>
-    </main>
+    </div>
   );
 }
