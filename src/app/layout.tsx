@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const siteUrl = "https://sardar-umair-nawaz-khan.vercel.app";
-const title = "Sardar Umair Nawaz Khan — AI Systems & Machine Learning Engineer";
+const title = "Sardar Umair Nawaz Khan — AI/ML Engineer";
 const description =
-  "Portfolio of Sardar Umair Nawaz Khan — AI Systems & Machine Learning Engineer specializing in autonomous agents, workflow automation, and high-performance backend architectures.";
+  "Portfolio of Sardar Umair Nawaz Khan — AI/ML Engineer building Generative AI, RAG and Agentic AI products with LangGraph, FastAPI and Next.js.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="light">
-      <body className="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+      <body className="bg-white text-neutral-900 antialiased">
         {children}
       </body>
     </html>
