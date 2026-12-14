@@ -152,8 +152,11 @@ export default function Home() {
         {/* hero */}
         <section className="fade-up grid items-center gap-10 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1fr_auto]">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-300/60 bg-emerald-400/15 px-3 py-1 text-xs font-bold text-emerald-200">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-400" />
+            <p className="inline-flex items-center gap-2.5 rounded-full border-2 border-emerald-100 bg-emerald-300 px-4 py-1.5 text-sm font-extrabold tracking-wide text-slate-950 shadow-lg shadow-emerald-400/30">
+              <span
+                aria-hidden
+                className="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-950 ring-2 ring-slate-950/25 motion-safe:animate-pulse"
+              />
               Open to remote AI work
             </p>
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">
@@ -168,7 +171,7 @@ export default function Home() {
               I build AI chatbots, booking automation and LLM products with
               LangGraph, FastAPI and Next.js.
             </p>
-            <p className="mt-4 flex items-center gap-1.5 text-sm text-slate-300">
+            <p className="mt-4 flex items-center gap-1.5 text-sm font-medium text-slate-200">
               <MapPin aria-hidden className="h-4 w-4" />
               Pakistan · FAST-NUCES CS 2024–2028 · Remote worldwide
             </p>
@@ -219,7 +222,7 @@ export default function Home() {
           {stats.map(([value, label]) => (
             <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-4 text-center">
               <p className="text-2xl font-extrabold text-white">{value}</p>
-              <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-300">{label}</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-200">{label}</p>
             </div>
           ))}
         </section>
