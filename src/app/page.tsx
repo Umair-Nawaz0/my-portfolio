@@ -6,6 +6,8 @@ import {
   Bot,
   CalendarCheck,
   Compass,
+  Crown,
+  FileText,
   Mail,
   MapPin,
   ShieldCheck,
@@ -66,10 +68,26 @@ const mlProjects = [
 ] as const;
 
 const certificates = [
-  ["Full-Stack Web Development", "Udemy · Angela Yu · 2026"],
-  ["The Git & GitHub Bootcamp", "Udemy · Colt Steele · 2026"],
-  ["Code Rush Competition", "ACM & IEEE · FAST-NUCES · 2026"],
-  ["FAST Problem Solving Challenge", "ACM · FAST-NUCES · 2026"],
+  {
+    name: "Full-Stack Web Development",
+    detail: "Udemy · Angela Yu · 2026",
+    href: "/certificates/udemy-full-stack-web-development.pdf",
+  },
+  {
+    name: "The Git & GitHub Bootcamp",
+    detail: "Udemy · Colt Steele · 2026",
+    href: "/certificates/udemy-git-github-bootcamp.pdf",
+  },
+  {
+    name: "Code Rush Competition",
+    detail: "ACM & IEEE · FAST-NUCES · 2026",
+    href: "/certificates/code-rush-fall-2026.pdf",
+  },
+  {
+    name: "FAST Problem Solving Challenge",
+    detail: "ACM · FAST-NUCES · 2026",
+    href: "/certificates/fast-problem-solving-challenge-fall-2026.pdf",
+  },
 ] as const;
 
 const skills: [string, string[]][] = [
@@ -107,7 +125,7 @@ export default function Home() {
       </div>
 
       {/* nav */}
-      <header className="sticky top-0 z-50 border-b border-white/5 bg-[#0a0f1e]/80 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0f1e]/80 backdrop-blur-md">
         <nav
           aria-label="Primary"
           className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8"
@@ -115,7 +133,7 @@ export default function Home() {
           <a href="#top" className="text-lg font-bold tracking-tight text-white">
             Umair<span className="text-emerald-400">.</span>
           </a>
-          <div className="hidden items-center gap-8 text-sm font-medium text-slate-400 sm:flex">
+          <div className="hidden items-center gap-8 text-sm font-medium text-slate-200 sm:flex">
             <a href="#work" className="transition hover:text-white">Work</a>
             <a href="#ml" className="transition hover:text-white">ML</a>
             <a href="#certificates" className="transition hover:text-white">Certificates</a>
@@ -123,7 +141,7 @@ export default function Home() {
           </div>
           <a
             href="mailto:sardarumairnawazkhan@gmail.com"
-            className="rounded-full bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300"
+            className="rounded-full bg-emerald-300 px-4 py-2 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-emerald-200"
           >
             Hire me
           </a>
@@ -134,7 +152,7 @@ export default function Home() {
         {/* hero */}
         <section className="fade-up grid items-center gap-10 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1fr_auto]">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-300/60 bg-emerald-400/15 px-3 py-1 text-xs font-bold text-emerald-200">
               <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-400" />
               Open to remote AI work
             </p>
@@ -146,32 +164,40 @@ export default function Home() {
             <p className="mt-4 text-xl font-semibold text-slate-200 sm:text-2xl">
               AI/ML Engineer — <span className="text-emerald-300">Generative AI, RAG &amp; Agentic AI</span>
             </p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200">
               I build AI chatbots, booking automation and LLM products with
               LangGraph, FastAPI and Next.js.
             </p>
-            <p className="mt-4 flex items-center gap-1.5 text-sm text-slate-500">
+            <p className="mt-4 flex items-center gap-1.5 text-sm text-slate-300">
               <MapPin aria-hidden className="h-4 w-4" />
               Pakistan · FAST-NUCES CS 2024–2028 · Remote worldwide
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-slate-200"
               >
                 View my work <ArrowRight aria-hidden className="h-4 w-4" />
               </a>
               <a
                 href="https://github.com/Umair-Nawaz0"
-                className="rounded-full border border-slate-700 px-6 py-3 text-sm font-semibold text-white transition hover:border-slate-400"
+                className="rounded-full border border-slate-400 bg-slate-800 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-slate-700 hover:text-white"
               >
                 GitHub
               </a>
               <a
                 href="https://www.linkedin.com/in/sardar-umair-nawaz-khan/"
-                className="rounded-full border border-slate-700 px-6 py-3 text-sm font-semibold text-white transition hover:border-slate-400"
+                className="rounded-full border border-slate-400 bg-slate-800 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-slate-700 hover:text-white"
               >
                 LinkedIn
+              </a>
+              <a
+                href="https://www.chess.com/member/umair-nawaz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-slate-800 px-6 py-3 text-sm font-bold text-amber-200 shadow-sm transition hover:bg-slate-700 hover:text-amber-100"
+              >
+                <Crown aria-hidden className="h-4 w-4" /> Chess.com
               </a>
             </div>
           </div>
@@ -191,9 +217,9 @@ export default function Home() {
         {/* stats */}
         <section aria-label="Highlights" className="grid grid-cols-2 gap-3 pb-20 sm:grid-cols-4">
           {stats.map(([value, label]) => (
-            <div key={label} className="rounded-2xl border border-white/5 bg-white/[0.03] px-5 py-4 text-center">
+            <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-4 text-center">
               <p className="text-2xl font-extrabold text-white">{value}</p>
-              <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-500">{label}</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-300">{label}</p>
             </div>
           ))}
         </section>
@@ -206,26 +232,26 @@ export default function Home() {
               <a
                 key={p.name}
                 href={p.href}
-                className="group overflow-hidden rounded-3xl border border-white/5 bg-white/[0.03] transition duration-300 hover:-translate-y-1 hover:border-white/15 hover:bg-white/[0.05]"
+                className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] transition duration-300 hover:-translate-y-1 hover:border-white/15 hover:bg-white/[0.08]"
               >
                 <div className={`flex h-28 items-end justify-between bg-gradient-to-br ${p.gradient} p-5`}>
                   <p.icon aria-hidden className={`h-9 w-9 ${p.iconColor}`} />
                   <ArrowUpRight
                     aria-hidden
-                    className="h-5 w-5 text-slate-500 transition group-hover:text-white"
+                    className="h-5 w-5 text-slate-300 transition group-hover:text-white"
                   />
                 </div>
                 <div className="p-5">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="text-lg font-bold text-white">{p.name}</h3>
-                    <span className="shrink-0 rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-400">
+                    <span className="shrink-0 rounded-full bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-100">
                       {p.role}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.desc}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-200">{p.desc}</p>
                   <ul aria-label="Tech stack" className="mt-4 flex flex-wrap gap-1.5">
                     {p.tech.map((t) => (
-                      <li key={t} className="rounded-md bg-slate-800/80 px-2 py-1 text-[11px] font-medium text-slate-300">
+                      <li key={t} className="rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-100">
                         {t}
                       </li>
                     ))}
@@ -239,19 +265,19 @@ export default function Home() {
         {/* ml */}
         <section aria-labelledby="ml" className="scroll-mt-24 pb-20">
           <SectionHeading id="ml">Machine learning</SectionHeading>
-          <p className="mt-3 text-sm text-slate-500">Leakage-fixed. Honest metrics.</p>
+          <p className="mt-3 text-sm text-slate-300">Leakage-fixed. Honest metrics.</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {mlProjects.map(([name, metric, href]) => (
               <li key={name}>
                 <a
                   href={href}
-                  className="group flex h-full flex-col justify-between gap-3 rounded-2xl border border-white/5 bg-white/[0.03] p-4 transition hover:border-emerald-400/40"
+                  className="group flex h-full flex-col justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-4 transition hover:border-emerald-400/40"
                 >
                   <span className="flex items-start justify-between gap-2">
                     <span className="text-sm font-semibold text-white">{name}</span>
-                    <ArrowUpRight aria-hidden className="h-4 w-4 shrink-0 text-slate-600 transition group-hover:text-emerald-300" />
+                    <ArrowUpRight aria-hidden className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:text-emerald-300" />
                   </span>
-                  <span className="text-xs font-medium text-emerald-300">{metric}</span>
+                  <span className="text-xs font-bold text-emerald-200">{metric}</span>
                 </a>
               </li>
             ))}
@@ -262,18 +288,26 @@ export default function Home() {
         <section aria-labelledby="certificates" className="scroll-mt-24 pb-20">
           <SectionHeading id="certificates">Certificates</SectionHeading>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {certificates.map(([name, detail]) => (
+            {certificates.map((cert) => (
               <li
-                key={name}
-                className="flex items-center gap-4 rounded-2xl border border-white/5 bg-white/[0.03] p-5"
+                key={cert.name}
+                className="flex flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/10">
-                  <Award aria-hidden className="h-5 w-5 text-amber-300" />
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/15">
+                  <Award aria-hidden className="h-5 w-5 text-amber-200" />
                 </span>
-                <span>
-                  <span className="block text-sm font-semibold text-white">{name}</span>
-                  <span className="mt-0.5 block text-xs text-slate-500">{detail}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-bold text-white">{cert.name}</span>
+                  <span className="mt-0.5 block text-xs font-medium text-slate-200">{cert.detail}</span>
                 </span>
+                <a
+                  href={cert.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-amber-300 px-4 py-2 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-amber-200 hover:text-slate-950"
+                >
+                  <FileText aria-hidden className="h-3.5 w-3.5" /> View certificate
+                </a>
               </li>
             ))}
           </ul>
@@ -284,11 +318,11 @@ export default function Home() {
           <SectionHeading id="skills">Skills</SectionHeading>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {skills.map(([group, items]) => (
-              <div key={group} className="rounded-2xl border border-white/5 bg-white/[0.03] p-5">
+              <div key={group} className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
                 <h3 className="text-xs font-bold uppercase tracking-widest text-emerald-300">{group}</h3>
                 <ul className="mt-4 space-y-2">
                   {items.map((s) => (
-                    <li key={s} className="text-sm font-medium text-slate-300">{s}</li>
+                    <li key={s} className="text-sm font-semibold text-slate-100">{s}</li>
                   ))}
                 </ul>
               </div>
@@ -302,37 +336,55 @@ export default function Home() {
             <h2 id="contact" className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
               Let&apos;s build something with AI
             </h2>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-400">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-200">
               Open to remote AI internships and freelance automation work.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="mailto:sardarumairnawazkhan@gmail.com"
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-300 px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-emerald-200"
               >
                 <Mail aria-hidden className="h-4 w-4" /> Email me
               </a>
               <a
                 href="https://www.linkedin.com/in/sardar-umair-nawaz-khan/"
-                className="rounded-full border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition hover:border-slate-300"
+                className="rounded-full border border-slate-400 bg-slate-800 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-slate-700 hover:text-white"
               >
                 LinkedIn
               </a>
               <a
                 href="https://github.com/Umair-Nawaz0"
-                className="rounded-full border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition hover:border-slate-300"
+                className="rounded-full border border-slate-400 bg-slate-800 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-slate-700 hover:text-white"
               >
                 GitHub
+              </a>
+              <a
+                href="https://www.chess.com/member/umair-nawaz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-slate-800 px-6 py-3 text-sm font-bold text-amber-200 shadow-sm transition hover:bg-slate-700 hover:text-amber-100"
+              >
+                <Crown aria-hidden className="h-4 w-4" /> Chess.com · @umair-nawaz
               </a>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="relative border-t border-white/5">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-xs text-slate-500 sm:px-8">
+      <footer className="relative border-t border-white/10">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-xs text-slate-300 sm:px-8">
           <p>© 2026 Sardar Umair Nawaz Khan</p>
-          <p>LangGraph · FastAPI · Next.js</p>
+          <p>
+            LangGraph · FastAPI · Next.js ·{" "}
+            <a
+              href="https://www.chess.com/member/umair-nawaz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-amber-200 underline decoration-amber-300/60 underline-offset-2 transition hover:text-amber-100"
+            >
+              Chess.com @umair-nawaz
+            </a>
+          </p>
         </div>
       </footer>
     </div>
