@@ -1,4 +1,5 @@
 import Image from "next/image";
+import MobileNav from "@/components/MobileNav";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -53,14 +54,14 @@ const projects = [
 ];
 
 const mlProjects = [
-  ["Loan Default Risk", "Recall 0.750", "https://github.com/Umair-Nawaz0/decision-tree-loan-default-risk-prediction"],
-  ["Credit Card Fraud", "F1 0.751", "https://github.com/Umair-Nawaz0/svm-credit-card-fraud-detection"],
-  ["Titanic Survival", "AUC 0.883", "https://github.com/Umair-Nawaz0/logistic-regression-titanic-survival-prediction"],
-  ["Heart Disease", "Accuracy 0.787", "https://github.com/Umair-Nawaz0/decision-tree-heart-disease-prediction"],
-  ["Diabetes Prediction", "Accuracy 0.753", "https://github.com/Umair-Nawaz0/knn-diabetes-prediction"],
-  ["Customer Segmentation", "Silhouette 0.555", "https://github.com/Umair-Nawaz0/kmeans-customer-segmentation"],
-  ["Hierarchical Clustering", "Online Retail", "https://github.com/Umair-Nawaz0/hierarchical-clustering-customer-segmentation"],
-  ["Salary Prediction", "Linear regression", "https://github.com/Umair-Nawaz0/linear-regression-employee-salary-prediction"],
+  ["Loan Default Risk", "Recall 0.750", "https://github.com/Umair-Nawaz0/decision-tree-loan-default-risk-prediction", "Decision Tree"],
+  ["Credit Card Fraud", "F1 0.751", "https://github.com/Umair-Nawaz0/svm-credit-card-fraud-detection", "SVM"],
+  ["Titanic Survival", "AUC 0.883", "https://github.com/Umair-Nawaz0/logistic-regression-titanic-survival-prediction", "Logistic Regression"],
+  ["Heart Disease", "Accuracy 0.787", "https://github.com/Umair-Nawaz0/decision-tree-heart-disease-prediction", "Decision Tree"],
+  ["Diabetes Prediction", "Accuracy 0.753", "https://github.com/Umair-Nawaz0/knn-diabetes-prediction", "KNN"],
+  ["Customer Segmentation", "Silhouette 0.555", "https://github.com/Umair-Nawaz0/kmeans-customer-segmentation", "K-Means"],
+  ["Hierarchical Clustering", "Online Retail", "https://github.com/Umair-Nawaz0/hierarchical-clustering-customer-segmentation", "Clustering"],
+  ["Salary Prediction", "Linear regression", "https://github.com/Umair-Nawaz0/linear-regression-employee-salary-prediction", "Linear Regression"],
 ] as const;
 
 const certificates = [
@@ -124,20 +125,15 @@ export default function Home() {
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0f1e]/80 backdrop-blur-md">
         <nav
           aria-label="Primary"
-          className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8"
+          className="relative mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-5 sm:px-8"
         >
           <a href="#top" className="text-lg font-bold tracking-tight text-white">
             Umair<span className="text-emerald-400">.</span>
           </a>
-          <div className="hidden items-center gap-8 text-sm font-medium text-slate-200 sm:flex">
-            <a href="#work" className="transition hover:text-emerald-300">Work</a>
-            <a href="#ml" className="transition hover:text-emerald-300">ML</a>
-            <a href="#certificates" className="transition hover:text-emerald-300">Certificates</a>
-            <a href="#skills" className="transition hover:text-emerald-300">Skills</a>
-          </div>
+          <MobileNav />
           <a
             href="mailto:sardarumairnawazkhan@gmail.com"
-            className="rounded-full bg-emerald-300 px-4 py-2 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-emerald-200"
+            className="rounded-full bg-emerald-300 px-4 py-2 text-sm font-extrabold text-slate-950 shadow-sm transition hover:bg-emerald-200"
           >
             Hire me
           </a>
@@ -146,7 +142,7 @@ export default function Home() {
 
       <main id="top" className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
         {/* hero */}
-        <section className="fade-up grid items-center gap-10 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1fr_auto]">
+        <section className="grid items-center gap-10 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1fr_auto]">
           <div>
             <p className="inline-flex items-center gap-2.5 rounded-full border-2 border-emerald-200 bg-emerald-300 px-4 py-1.5 text-sm font-extrabold tracking-wide text-slate-950 shadow-lg shadow-emerald-400/30">
               <span
@@ -174,7 +170,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-300 px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-emerald-200"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-300 px-6 py-3 text-sm font-extrabold text-slate-950 shadow-sm transition hover:bg-emerald-200"
               >
                 View my work <ArrowRight aria-hidden className="h-4 w-4" />
               </a>
@@ -190,17 +186,9 @@ export default function Home() {
               >
                 LinkedIn
               </a>
-              <a
-                href="https://www.chess.com/member/umair-nawaz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:border-emerald-400/40 hover:bg-white/10"
-              >
-                <Crown aria-hidden className="h-4 w-4 text-emerald-300" /> Chess.com
-              </a>
             </div>
           </div>
-          <div className="relative mx-auto hidden lg:block">
+          <div className="relative mx-auto lg:mx-0">
             <div aria-hidden className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-emerald-400/25 to-emerald-400/5 blur-xl" />
             <Image
               src="/images/profile/profile.webp"
@@ -208,7 +196,7 @@ export default function Home() {
               width={280}
               height={280}
               priority
-              className="relative h-64 w-64 rounded-[2rem] border border-white/10 object-cover"
+              className="relative h-44 w-44 rounded-[2rem] border border-white/10 object-cover sm:h-56 sm:w-56 lg:h-64 lg:w-64"
             />
           </div>
         </section>
@@ -231,24 +219,25 @@ export default function Home() {
               <a
                 key={p.name}
                 href={p.href}
-                className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] transition duration-300 hover:-translate-y-1 hover:border-emerald-400/40 hover:bg-white/[0.08]"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] transition duration-300 hover:-translate-y-1 hover:border-emerald-400/40 hover:bg-white/[0.08]"
               >
-                <div className="flex h-28 items-end justify-between bg-gradient-to-br from-emerald-400/20 via-emerald-400/5 to-transparent p-5">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/25 bg-emerald-400/10"><p.icon aria-hidden className="h-6 w-6 text-emerald-300" /></span>
+                <div className="relative flex h-20 items-center justify-between overflow-hidden bg-gradient-to-br from-emerald-500/20 via-emerald-500/5 to-transparent px-5">
+                  <span aria-hidden className="pointer-events-none absolute -right-2 top-1/2 -translate-y-1/2 select-none text-7xl font-extrabold leading-none text-emerald-400/10">{p.name.charAt(0)}</span>
+                  <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-400/10"><p.icon aria-hidden className="h-6 w-6 text-emerald-300" /></span>
                   <ArrowUpRight
                     aria-hidden
-                    className="h-5 w-5 text-slate-300 transition group-hover:text-white"
+                    className="relative h-5 w-5 text-slate-300 transition group-hover:text-emerald-300"
                   />
                 </div>
-                <div className="p-5">
+                <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="text-lg font-bold text-white">{p.name}</h3>
                     <span className="shrink-0 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-bold text-emerald-200">
                       {p.role}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-200">{p.desc}</p>
-                  <ul aria-label="Tech stack" className="mt-4 flex flex-wrap gap-1.5">
+                  <p className="mt-2 min-h-10 text-sm leading-relaxed text-slate-200">{p.desc}</p>
+                  <ul aria-label="Tech stack" className="mt-auto flex flex-wrap gap-1.5 pt-4">
                     {p.tech.map((t) => (
                       <li key={t} className="rounded-md border border-white/10 bg-white/[0.06] px-2 py-1 text-[11px] font-semibold text-slate-200">
                         {t}
@@ -266,7 +255,7 @@ export default function Home() {
           <SectionHeading id="ml">Machine learning</SectionHeading>
           <p className="mt-3 text-sm text-slate-300">Leakage-fixed. Honest metrics.</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {mlProjects.map(([name, metric, href]) => (
+            {mlProjects.map(([name, metric, href, tag]) => (
               <li key={name}>
                 <a
                   href={href}
@@ -276,7 +265,10 @@ export default function Home() {
                     <span className="text-sm font-semibold text-white">{name}</span>
                     <ArrowUpRight aria-hidden className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:text-emerald-300" />
                   </span>
-                  <span className="text-xs font-bold text-emerald-300">{metric}</span>
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold text-emerald-300">{metric}</span>
+                    <span className="rounded-md border border-white/10 bg-white/[0.06] px-2 py-0.5 text-[11px] font-semibold text-slate-200">{tag}</span>
+                  </span>
                 </a>
               </li>
             ))}
@@ -290,7 +282,7 @@ export default function Home() {
             {certificates.map((cert) => (
               <li
                 key={cert.name}
-                className="flex flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-5"
+                className="flex h-full flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-5"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-400/10">
                   <Award aria-hidden className="h-5 w-5 text-emerald-300" />
@@ -303,7 +295,7 @@ export default function Home() {
                   href={cert.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-300 px-4 py-2 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-emerald-200"
+                  className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-300 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-sm transition hover:bg-emerald-200"
                 >
                   <FileText aria-hidden className="h-3.5 w-3.5" /> View certificate
                 </a>
@@ -317,11 +309,11 @@ export default function Home() {
           <SectionHeading id="skills">Skills</SectionHeading>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {skills.map(([group, items]) => (
-              <div key={group} className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
+              <div key={group} className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.05] p-5">
                 <h3 className="text-xs font-bold uppercase tracking-widest text-emerald-300">{group}</h3>
-                <ul className="mt-4 space-y-2">
+                <ul className="mt-4 flex flex-wrap gap-1.5">
                   {items.map((s) => (
-                    <li key={s} className="text-sm font-semibold text-slate-100">{s}</li>
+                    <li key={s} className="rounded-md border border-white/10 bg-white/[0.06] px-2.5 py-1.5 text-xs font-semibold text-slate-100">{s}</li>
                   ))}
                 </ul>
               </div>
@@ -341,7 +333,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="mailto:sardarumairnawazkhan@gmail.com"
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-300 px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-emerald-200"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-300 px-6 py-3 text-sm font-extrabold text-slate-950 shadow-sm transition hover:bg-emerald-200"
               >
                 <Mail aria-hidden className="h-4 w-4" /> Email me
               </a>
@@ -373,8 +365,9 @@ export default function Home() {
       <footer className="relative border-t border-white/10">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-xs text-slate-300 sm:px-8">
           <p>© 2026 Sardar Umair Nawaz Khan</p>
-          <p>
-            LangGraph · FastAPI · Next.js ·{" "}
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>Built with LangGraph · FastAPI · Next.js</span>
+            <span aria-hidden className="text-slate-600">|</span>
             <a
               href="https://www.chess.com/member/umair-nawaz"
               target="_blank"
